@@ -1,0 +1,87 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--fondo-tarjeta);
+}
+
+.titulo {
+  margin: 0;
+  font-size: 18px;
+  color: var(--azul);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.campo > span {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--azul-claro);
+  border-color: var(--azul-claro);
+}
+
+.conError input,
+.conError select,
+.conError textarea {
+  border-color: var(--rojo);
+  background: #fff6f5;
+}
+
+.contador {
+  align-self: flex-end;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.error {
+  color: var(--rojo);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.errorGeneral {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--rojo);
+  background: #fdecea;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+}
