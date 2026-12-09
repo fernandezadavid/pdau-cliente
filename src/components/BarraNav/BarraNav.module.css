@@ -1,0 +1,43 @@
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 12px 28px;
+  background: var(--azul);
+  color: #fff;
+}
+
+.marca {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.menu {
+  display: flex;
+  gap: 6px;
+}
+
+.enlace {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #dbe4ef;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.enlace:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.activo {
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  font-size: 14px;
+}

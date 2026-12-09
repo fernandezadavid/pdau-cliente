@@ -1,0 +1,41 @@
+.aviso {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 420px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  font-weight: 500;
+  animation: entrar 0.2s ease-out;
+}
+
+.ok {
+  background: #2f7d4f;
+}
+
+.atencion {
+  background: #a85f00;
+}
+
+.error {
+  background: #b3261e;
+}
+
+.cerrar {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes entrar {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
