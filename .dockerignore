@@ -1,0 +1,14 @@
+.git
+.github
+.gitignore
+.vscode
+.idea
+node_modules
+dist
+dist-ssr
+.env
+.env.*
+!.env.example
+*.log
+*.md
+.DS_Store

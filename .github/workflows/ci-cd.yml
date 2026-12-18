@@ -1,0 +1,63 @@
+name: CI/CD Frontend (pdau-cliente)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    name: Lint, tests y build de producción (Node 22 + Vite)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependencias exactas
+        run: npm ci
+
+      - name: Comprobar linter (oxlint)
+        run: npm run lint
+
+      - name: Ejecutar tests unitarios (Vitest)
+        run: npm test
+
+      - name: Compilar bundle de producción (Vite)
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'http://localhost:8080' }}
+        run: npm run build
+
+  docker-build:
+    name: Verificar imagen Docker multi-stage (Nginx)
+    needs: ci
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir imagen de producción
+        run: docker build -t pdau-cliente:ci .
+
+  deploy:
+    name: Despliegue automático (PaaS webhook)
+    needs: [ci, docker-build]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Disparar webhook de despliegue
+        if: ${{ secrets.DEPLOY_HOOK_URL != '' }}
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          curl -fsS -X POST "$DEPLOY_HOOK_URL"
+          echo "Despliegue automático disparado correctamente."
